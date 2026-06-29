@@ -50,7 +50,7 @@ def handle_oauth_callback():
     }}
     </script>
     """
-    st.components.v1.html(js_redirect, height=0, width=0)
+    st.html(js_redirect)
 
 def render_auth_ui():
     handle_oauth_callback()
@@ -237,7 +237,7 @@ def render_auth_ui():
                 "options": {"redirect_to": redirect_to}
             })
             if res.url:
-                st.markdown(f"""
+                st.html(f"""
                 <a href="{res.url}" target="_blank" style="
                     display: flex;
                     align-items: center;
@@ -264,6 +264,6 @@ def render_auth_ui():
                     </svg>
                     Continue with Google
                 </a>
-                """, unsafe_allow_html=True)
+                """)
         except Exception as e:
             st.error(f"Google sign-in error: {str(e)}")

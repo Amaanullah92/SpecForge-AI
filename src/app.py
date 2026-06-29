@@ -98,11 +98,11 @@ css_code = f"""
         color: var(--text-primary) !important;
         font-family: 'Inter', sans-serif !important;
     }}
-    div[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-login_card) {{
+    div[data-testid="stVerticalBlockBorderWrapper"]:has(.st-key-login_card) {{
         max-width: 450px !important;
         margin: 20px auto !important;
     }}
-    div[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-login_card) > div {{
+    div[data-testid="stVerticalBlockBorderWrapper"]:has(.st-key-login_card) > div {{
         background-color: var(--surface) !important;
         border: 1px solid var(--border) !important;
         border-radius: 12px !important;
@@ -577,12 +577,12 @@ if "session" not in st.session_state or st.session_state["session"] is None:
 
 if not st.session_state.get("cookies_persisted"):
     sess = st.session_state["session"]
-    st.components.v1.html(f"""
+    st.html(f"""
     <script>
     window.parent.document.cookie = "sb_access_token={sess.access_token}; path=/; max-age=2592000; SameSite=Lax";
     window.parent.document.cookie = "sb_refresh_token={sess.refresh_token}; path=/; max-age=2592000; SameSite=Lax";
     </script>
-    """, height=0, width=0)
+    """)
     st.session_state["cookies_persisted"] = True
 
 user_id = st.session_state["user_id"]
